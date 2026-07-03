@@ -1,0 +1,96 @@
+# .claudeignore
+#
+# Path patterns Claude Code should skip when reading, searching and building
+# context in this repository. Uses the same glob syntax as .gitignore
+# (one pattern per line; "#" starts a comment only at the beginning of a line,
+# so no trailing inline comments).
+#
+# Goal: keep Claude focused on the real source of this Dynamo for Civil 3D
+# project -- Python nodes (*.py), Dynamo graphs (*.dyn / *.dyf, which are JSON
+# and useful to read) and docs (*.md) -- while skipping binary CAD drawings,
+# lock/backup/autosave files and build artifacts that Claude cannot read or
+# that would only waste context.
+
+# ---------------------------------------------------------------------------
+# AutoCAD / Civil 3D binary drawings (not readable as text)
+# ---------------------------------------------------------------------------
+*.dwg
+*.dwt
+*.dws
+*.dwf
+*.dwfx
+*.dgn
+*.dxf
+*.dxb
+
+# ---------------------------------------------------------------------------
+# AutoCAD / Civil 3D lock, backup, autosave and temp files
+# ---------------------------------------------------------------------------
+*.bak*
+*.dwl
+*.dwl2
+*.sv$
+*.ac$
+*.err
+*.dmp
+atmpr*
+
+# ---------------------------------------------------------------------------
+# Dynamo backups and installed packages (third-party / regenerated)
+# ---------------------------------------------------------------------------
+backup/
+*.dyn.bak
+*.dyf.bak
+packages/
+Packages/
+
+# ---------------------------------------------------------------------------
+# Python build / cache artifacts
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.pyd
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+
+# ---------------------------------------------------------------------------
+# .NET build output (custom Dynamo nodes / add-ins, if any)
+# ---------------------------------------------------------------------------
+bin/
+obj/
+*.dll
+*.pdb
+
+# ---------------------------------------------------------------------------
+# Archives and other large binaries
+# ---------------------------------------------------------------------------
+*.zip
+*.rar
+*.7z
+*.msi
+*.exe
+
+# ---------------------------------------------------------------------------
+# Editor / IDE settings
+# ---------------------------------------------------------------------------
+.vs/
+.vscode/
+.idea/
+*.suo
+*.user
+
+# ---------------------------------------------------------------------------
+# OS-generated junk
+# ---------------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# ---------------------------------------------------------------------------
+# Logs, secrets and local environment
+# ---------------------------------------------------------------------------
+*.log
+.env
+.env.*
